@@ -12,6 +12,7 @@ let memoryMockDb = null;
 export function isMockMode() {
   if (typeof window === 'undefined') return false;
   if (window.DEMO_MODE === true) return true;
+  if (window.location.hostname.endsWith('github.io')) return true;
   const params = new URLSearchParams(window.location.search);
   if (params.get('mock') === '1' || params.get('demo') === '1') return true;
   if (params.get('mock') === '0' || params.get('demo') === '0') return false;
