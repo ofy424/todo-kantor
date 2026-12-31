@@ -1,76 +1,116 @@
-# Todo Kantor — Manajemen Tugas Tim & Laporan PDF
+# Todo Kantor
 
-Aplikasi web *mobile-first* untuk mencatat pekerjaan tim, memantau progres harian dan tugas rutin bulanan, mengelola surat masuk dengan OCR otomatis, mengunggah bukti kerja ke Google Drive, serta mencetak laporan PDF A4 siap cetak.
+Aplikasi web *mobile-first* untuk mencatat pekerjaan tim, memantau tugas rutin dan tenggat, mengekstrak surat masuk dengan OCR, mengunggah bukti kerja, serta mencetak laporan PDF A4.
 
----
+**Live Demo:** [ofy424.github.io/todo-kantor](https://ofy424.github.io/todo-kantor/)
 
-## Live Demo & Tampilan Aplikasi
+![Tampilan utama Todo Kantor pada laptop dan ponsel dalam Mode Demo](docs/images/todo-kantor-hero.png)
 
-[![Buka Live Demo Interaktif](docs/demo-button.png)](https://ofy424.github.io/todo-kantor/)
+## Daftar Isi
 
-- **Live Demo (GitHub Pages — Mode Simulasi):** https://ofy424.github.io/todo-kantor/
+- [Mode Demo dan Kredensial](#mode-demo-dan-kredensial)
+- [Fitur Aplikasi](#fitur-aplikasi)
+- [Teknologi yang Dipakai](#teknologi-yang-dipakai)
+- [Struktur Proyek](#struktur-proyek)
+- [Cara Menjalankan dan Menguji di Lokal](#cara-menjalankan-dan-menguji-di-lokal)
+- [Deploy Produksi](#deploy-produksi)
+- [Keterbatasan yang Diketahui](#keterbatasan-yang-diketahui)
+- [Lisensi](#lisensi)
 
-![Tampilan Aplikasi Todo Kantor versi Desktop & Mobile](docs/showcase-promo.jpg)
+## Mode Demo dan Kredensial
 
----
-
-## Kredensial Akun Demo Admin (Mode Simulasi)
-
-Pengunjung dapat mencoba seluruh fitur aplikasi tanpa menyentuh database produksi melalui **Mode Demo** yang terisolasi di browser (menggunakan *mock/seed data* lokal):
+Halaman GitHub Pages berjalan dalam **Mode Demo Terisolasi** menggunakan data simulasi lokal di `localStorage` browser dan tidak terhubung ke Google Sheets, Google Drive, atau database produksi. Klik **"Isi Otomatis Akun Demo"** pada layar pilih nama, atau masuk menggunakan akun berikut:
 
 | Keterangan | Nilai |
 |---|---|
-| **Email / Username** | `admin.demo@todokantor.local` |
-| **Nama Akun** | `Admin Demo` |
-| **PIN Login (6 Angka)** | `123456` |
+| Email / Username | `admin.demo@todokantor.local` |
+| Nama Akun | `Admin Demo` |
+| PIN Login (6 Angka) | `123456` |
 
-> **Disclaimer:** Akun demo ini hanya menggunakan data simulasi lokal di browser (`localStorage`) dan **tidak terhubung** ke Google Sheets, Google Drive, atau database produksi mana pun. Di halaman login tersedia tombol **"Isi Otomatis Akun Demo"** untuk langsung mengisi kredensial dan mencoba aplikasi.
+## Fitur Aplikasi
 
----
+### 1. Beranda dan Progres Tim
 
-## Fitur Utama
+![Halaman Beranda Todo Kantor dengan ringkasan KPI harian, progres tugas, dan filter anggota](docs/images/todo-kantor-fitur-home.png)
 
-- **Beranda & Progres Tim:** Sapaan personal, ringkasan KPI (Hari Ini, Terlambat, Selesai), filter per anggota, kartu progres tugas & tugas rutin, serta card interaktif dengan checkbox penyelesaian cepat.
-- **Login Anggota PIN 6 Angka:** Pemilihan identitas anggota tim dengan verifikasi PIN 6 angka (hash SHA-256 di backend Apps Script).
-- **Manajemen Tugas & Arsip:** Tambah, ubah, hapus (*soft delete*), multi-PIC, pencarian, filter (status, prioritas, PIC, kategori), serta pemisahan tab **Aktif** dan **Arsip** lengkap dengan tombol *Urungkan* dan *Pulihkan*.
-- **Surat Masuk + OCR Otomatis:** Unggah foto (`JPG`, `PNG`, `WebP`) atau `PDF` surat masuk, ekstraksi otomatis nomor surat, tanggal, pengirim, dan perihal menggunakan Google Drive API v3 (`ocrLanguage: 'id'`), deteksi nomor ganda, dan konversi otomatis menjadi tugas.
-- **Tugas Rutin:** Jadwal harian, mingguan, dan bulanan tanpa duplikasi (`rutin_id + periode_rutin`), serta pengecekan penyelesaian bulanan yang otomatis reset setiap pergantian bulan.
-- **Bukti Kerja Privat:** Unggah bukti foto (kompresi otomatis di browser) atau PDF maksimal 5 MB ke folder privat Google Drive.
-- **Kalender Tenggat:** Strip tanggal 7 hari dengan indikator tugas dan timeline vertikal berdasarkan tenggat.
-- **Laporan & Ekspor PDF A4:** Pratinjau laporan langsung per periode (harian, mingguan, bulanan, tahunan, atau rentang bebas) dan unduh PDF A4 berlatar putih hemat tinta lengkap dengan kop instansi.
+Beranda menampilkan sapaan pengguna, ringkasan jumlah tugas hari ini, terlambat, dan selesai, serta persentase progres tugas dan tugas rutin bulanan. Pengguna dapat menyaring tampilan per anggota tim, menandai tugas selesai langsung dari kartu, dan berpindah akun menggunakan PIN 6 angka.
 
----
+### 2. Manajemen Tugas, Tugas Rutin, dan Surat Masuk OCR
 
-## Teknologi yang Digunakan
+![Halaman Tugas Todo Kantor dengan filter status, kategori, dan daftar pekerjaan tim](docs/images/todo-kantor-fitur-tasks.png)
 
-- **Frontend:** HTML5, CSS3 (tema gelap *glassmorphism* & aksen emas metalik, *mobile-first*), JavaScript ES Modules tanpa *framework* dan tanpa *build step*.
-- **API Proxy:** Cloudflare Pages Functions (`functions/api/[[path]].js`) dengan validasi origin, allowlist action, dan injeksi secret di sisi server.
-- **Backend & Penyimpanan:** Google Apps Script (V8), Google Sheets (database), Google Drive (penyimpanan file privat & OCR v3).
-- **Ekspor PDF:** `jsPDF` + `jspdf-autotable` (CDN versi terkunci).
+Menu **Tugas** mengelola pekerjaan aktif dan arsip (*soft delete*), penetapan multi-PIC, pencarian, serta filter status, prioritas, PIC, dan kategori. Dari menu yang sama, pengguna dapat menjalankan **Tugas Rutin** (harian, mingguan, bulanan) dengan pencegahan duplikasi per periode serta mengunggah foto atau PDF **Surat Masuk** untuk diekstrak nomor, tanggal, pengirim, dan perihalnya melalui Google Drive API v3 OCR pada mode produksi.
 
----
+### 3. Kalender Tenggat
 
-## Cara Menjalankan di Lokal
+![Tampilan Kalender Todo Kantor pada ponsel dengan strip tanggal 7 hari](docs/images/todo-kantor-fitur-calendar.png)
 
-### 1. Mode Demo (Tanpa Backend / Cepat)
+Halaman **Kalender** menampilkan strip tujuh hari dengan penanda jumlah tugas pada tiap tanggal. Pengguna dapat memilih hari tertentu untuk meninjau daftar pekerjaan berdasarkan tenggatnya secara berurutan.
 
-Cukup sajikan folder `public/` menggunakan web server statis apa pun:
+### 4. Laporan dan Ekspor PDF A4
 
-```bash
-npx serve public
+![Halaman Laporan Todo Kantor dengan filter periode dan pratinjau cetak PDF A4](docs/images/todo-kantor-fitur-report.png)
+
+Halaman **Laporan** menyusun rekap pekerjaan berdasarkan periode harian, mingguan, bulanan, tahunan, atau rentang tanggal pilihan. Hasilnya dapat langsung dilihat di layar dan diunduh sebagai dokumen PDF A4 berlatar putih menggunakan `jsPDF` dan `jspdf-autotable`.
+
+## Teknologi yang Dipakai
+
+- **Frontend:** HTML5, CSS3, JavaScript ES Modules (`public/js/` dan `public/js/views/`), `jsPDF` + `jspdf-autotable` (CDN)
+- **API Proxy:** Cloudflare Pages Functions (`functions/api/[[path]].js`) dengan validasi origin, allowlist action, dan injeksi secret di server
+- **Backend Produksi (Opsional):** Google Apps Script V8 (`apps-script/Code.gs`, `Setup.gs`), Google Sheets, dan Google Drive
+- **Pengujian:** Node.js built-in test runner (`node --test`)
+
+## Struktur Proyek
+
+```text
+.
+├── .github/workflows/pages.yml   # Workflow deploy Mode Demo folder public/ ke GitHub Pages
+├── apps-script/                  # Backend Google Apps Script (Code.gs, Setup.gs, appsscript.json)
+├── docs/
+│   ├── images/                   # Gambar showcase utama dan fitur (1600x900)
+│   ├── screenshots/              # Screenshot sumber Mode Demo (1440x900 & 390x844)
+│   └── templates/                # Template HTML & script render PNG
+├── functions/api/[[path]].js     # Proxy Cloudflare Pages Functions ke Google Apps Script
+├── public/                       # Frontend statis (index.html, css/, js/)
+├── tests/                        # Unit test Node.js (stage1, stage4, stage6)
+├── .env.example                  # Contoh variabel environment Cloudflare Pages / Wrangler
+└── .gitignore
 ```
 
-Buka URL yang muncul dengan menambahkan parameter `?demo=1` (contoh: `http://localhost:3000/?demo=1`), lalu klik **"Isi Otomatis Akun Demo"**.
+## Cara Menjalankan dan Menguji di Lokal
+
+### 1. Menjalankan Mode Demo
+
+1. Jalankan server statis pada folder `public/`:
+   ```powershell
+   npx serve public
+   ```
+   atau menggunakan Python:
+   ```powershell
+   python -m http.server 8080 -d public
+   ```
+2. Buka `http://localhost:8080/?demo=1` di browser, lalu klik **Isi Otomatis Akun Demo** dan **Masuk**.
 
 ### 2. Menjalankan Unit Test
 
-```bash
+Proyek ini menyediakan 11 unit test untuk proxy API, logika Apps Script (mocked), parser surat Indonesia, serta perhitungan periode laporan:
+
+```powershell
 node --test tests/stage1.test.mjs tests/stage4.test.mjs tests/stage6.test.mjs
 ```
 
-### 3. Deploy Full-Stack (Produksi)
+## Deploy Produksi
 
-1. Salin `.env.example` menjadi `.env` (atau `.dev.vars` untuk Wrangler lokal) dan `apps-script/.clasp.json.example` menjadi `apps-script/.clasp.json` untuk konfigurasi lokal Anda.
-2. **Google Apps Script:** Dorong file di `apps-script/` (`Code.gs`, `Setup.gs`, `appsscript.json`), jalankan fungsi `setup()` sekali untuk membuat sheet, folder Drive, trigger harian, dan `GAS_SECRET` di *Script Properties*, lalu deploy sebagai **Web app** (*Execute as: Me*, *Who has access: Anyone*).
-3. **Cloudflare Pages:** Hubungkan repository dengan *Build output directory* `public` (tanpa *build command*), lalu atur secret `GAS_URL` dan `GAS_SECRET` di *Settings → Environment variables*.
-4. **Keamanan:** Aktifkan **Cloudflare Access** pada domain produksi maupun `*.pages.dev` sebelum digunakan dengan data atau surat kantor asli.
+1. Salin `.env.example` menjadi `.env` (atau `.dev.vars` untuk Wrangler lokal) dan `apps-script/.clasp.json.example` menjadi `apps-script/.clasp.json`.
+2. Dorong folder `apps-script/` ke Google Apps Script, jalankan `setup()` sekali untuk membuat sheet, folder Drive, trigger harian, dan `GAS_SECRET`, lalu deploy sebagai **Web app** (*Execute as: Me*, *Who has access: Anyone*).
+3. Deploy folder `public` dan `functions/` ke Cloudflare Pages, lalu isi environment variables `GAS_URL`, `GAS_SECRET`, `ALLOWED_ORIGINS`, dan `DEMO_MODE=false`. Aktifkan Cloudflare Access sebelum dipakai untuk data kantor asli.
+
+## Keterbatasan yang Diketahui
+
+- **Fitur unggah bukti kerja dan OCR Drive asli hanya aktif di mode produksi:** Mode Demo berjalan lokal di `localStorage` tanpa koneksi Google Drive atau Google Apps Script.
+- **Pengujian berbasis mock:** Seluruh 11 unit test menguji fungsi JavaScript dan simulasi konteks Apps Script/Cloudflare secara lokal, bukan end-to-end browser terhadap backend Google produksi.
+- **Ketergantungan CDN PDF dan font:** `jsPDF`, `jspdf-autotable`, dan Google Fonts dimuat dari CDN eksternal saat online.
+
+## Lisensi
+
+Repository ini tidak menggunakan lisensi open-source (hak cipta dilindungi pemilik). Kode dan aset disediakan sebagai portofolio publik untuk keperluan peninjauan karya, bukan untuk disalin atau didistribusikan ulang tanpa izin.

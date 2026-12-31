@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Showcase Template</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #b4861e;
+      --accent-soft: rgba(180, 134, 30, 0.12);
+      --frame-bg: #181a1f;
+      --frame-border: #2a2e37;
+      --shadow: 0 24px 60px rgba(17, 24, 39, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      width: 1600px;
+      height: 900px;
+      padding: 64px 72px;
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      align-items: center;
+      gap: 56px;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .canvas.layout-feature {
+      grid-template-columns: 600px 1fr;
+      gap: 56px;
+    }
+
+    /* Dark-gold hero banner layout matching user reference */
+    .canvas.layout-hero-banner {
+      grid-template-columns: 590px 1fr;
+      gap: 24px;
+      padding: 56px 64px;
+      background:
+        radial-gradient(circle at 72% 48%, rgba(212, 162, 58, 0.28) 0%, rgba(120, 88, 28, 0.14) 36%, rgba(19, 16, 10, 0) 68%),
+        radial-gradient(circle at 22% 78%, rgba(180, 134, 30, 0.18) 0%, rgba(19, 16, 10, 0) 52%),
+        linear-gradient(135deg, #2b2110 0%, #19140b 48%, #100d08 100%);
+      color: #f9fafb;
+    }
+
+    .canvas.layout-hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 680px 240px at 66% 78%, rgba(242, 198, 92, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .layout-hero-banner .copy {
+      gap: 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .layout-hero-banner .tag {
+      background: rgba(230, 185, 84, 0.14);
+      border: 1px solid rgba(230, 185, 84, 0.35);
+      color: #f3cf7a;
+    }
+
+    h1 {
+      font-size: 56px;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .layout-hero-banner h1 {
+      font-size: 62px;
+      line-height: 1.06;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .subtitle {
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 500px;
+    }
+
+    .layout-hero-banner .subtitle {
+      font-size: 23px;
+      line-height: 1.42;
+      color: #e5dec9;
+      max-width: 540px;
+    }
+
+    .feature-pills {
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .layout-hero-banner .feature-pills.has-items {
+      display: flex;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(230, 185, 84, 0.32);
+      color: #f5eedb;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .pill-check {
+      color: #f0c259;
+      font-weight: 800;
+    }
+
+    .cta-btn {
+      display: none;
+      padding: 16px 34px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #efd07c 0%, #c99732 100%);
+      color: #1a1408;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 30px rgba(201, 151, 50, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .layout-hero-banner .cta-btn.has-cta {
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stage.in-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Plain phone frame without brand logo */
+    .phone-frame {
+      height: 750px;
+      aspect-ratio: 9 / 20;
+      padding: 12px;
+      border-radius: 38px;
+      background: var(--frame-bg);
+      border: 2px solid var(--frame-border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0f1216;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .phone-frame.in-banner-overlap {
+      position: absolute;
+      left: 16px;
+      bottom: 42px;
+      height: 550px;
+      padding: 10px;
+      border-radius: 32px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65);
+      z-index: 4;
+    }
+
+    .phone-frame.in-banner-overlap .phone-screen {
+      border-radius: 24px;
+    }
+
+    .phone-frame.in-banner-android {
+      height: 680px;
+      padding: 11px;
+      border-radius: 36px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .phone-frame.in-banner-android .phone-screen {
+      border-radius: 26px;
+    }
+
+    /* Plain laptop frame without brand logo */
+    .laptop-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .laptop-wrap.in-banner {
+      max-width: 720px;
+      margin-left: 140px;
+      margin-bottom: 18px;
+      z-index: 2;
+    }
+
+    .laptop-lid {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 14px;
+      border-radius: 20px 20px 8px 8px;
+      background: var(--frame-bg);
+      border: 2px solid var(--frame-border);
+      box-shadow: var(--shadow);
+    }
+
+    .in-banner .laptop-lid {
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .laptop-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f1216;
+    }
+
+    .laptop-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .laptop-base {
+      width: 108%;
+      height: 14px;
+      border-radius: 0 0 12px 12px;
+      background: #2b303a;
+      border-top: 1px solid #3c424f;
+    }
+  </style>
+</head>
+<body>
+  <main id="canvas" class="canvas">
+    <section class="copy">
+      <span id="tag" class="tag"></span>
+      <h1 id="title"></h1>
+      <p id="subtitle" class="subtitle"></p>
+      <div id="pills" class="feature-pills"></div>
+      <div id="cta" class="cta-btn"></div>
+    </section>
+    <section id="stage" class="stage"></section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const title = params.get("title") || "";
+    const subtitle = params.get("subtitle") || "";
+    const tag = params.get("tag") || "";
+    const layout = params.get("layout") || "hero-android";
+    const accent = params.get("accent") || "#b4861e";
+    const accentSoft = params.get("accentSoft") || "rgba(180, 134, 30, 0.12)";
+    const screens = (params.get("screens") || "").split(",").filter(Boolean);
+    const features = (params.get("features") || "").split("|").filter(Boolean);
+    const cta = params.get("cta") || "";
+
+    document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-soft", accentSoft);
+
+    const canvas = document.getElementById("canvas");
+    const stage = document.getElementById("stage");
+    const isBanner = layout === "hero-banner";
+    if (layout === "feature") {
+      canvas.classList.add("layout-feature");
+    } else if (isBanner) {
+      canvas.classList.add("layout-hero-banner");
+      stage.classList.add("in-banner");
+    }
+
+    document.getElementById("tag").textContent = tag;
+    document.getElementById("title").textContent = title;
+    document.getElementById("subtitle").textContent = subtitle;
+
+    const pillsEl = document.getElementById("pills");
+    if (features.length > 0) {
+      pillsEl.classList.add("has-items");
+      features.forEach((feat) => {
+        const span = document.createElement("span");
+        span.className = "pill";
+        span.innerHTML = `<span class="pill-check">✓</span><span></span>`;
+        span.querySelector("span:last-child").textContent = feat;
+        pillsEl.appendChild(span);
+      });
+    }
+
+    const ctaEl = document.getElementById("cta");
+    if (cta) {
+      ctaEl.textContent = cta;
+      ctaEl.classList.add("has-cta");
+    }
+
+    const hasLaptop = screens.some((s) => s.startsWith("laptop:"));
+    screens.forEach((src) => {
+      if (src.startsWith("laptop:")) {
+        const wrap = document.createElement("div");
+        wrap.className = isBanner ? "laptop-wrap in-banner" : "laptop-wrap";
+        const lid = document.createElement("div");
+        lid.className = "laptop-lid";
+        const screen = document.createElement("div");
+        screen.className = "laptop-screen";
+        const img = document.createElement("img");
+        img.src = src.slice("laptop:".length);
+        screen.appendChild(img);
+        lid.appendChild(screen);
+        const base = document.createElement("div");
+        base.className = "laptop-base";
+        wrap.appendChild(lid);
+        wrap.appendChild(base);
+        stage.appendChild(wrap);
+      } else {
+        const frame = document.createElement("div");
+        if (isBanner) {
+          frame.className = hasLaptop ? "phone-frame in-banner-overlap" : "phone-frame in-banner-android";
+        } else {
+          frame.className = "phone-frame";
+        }
+        const screen = document.createElement("div");
+        screen.className = "phone-screen";
+        const img = document.createElement("img");
+        img.src = src;
+        screen.appendChild(img);
+        frame.appendChild(screen);
+        stage.appendChild(frame);
+      }
+    });
+  </script>
+</body>
+</html>
