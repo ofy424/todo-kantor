@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D0F">
+  <title>Todo Kantor — Manajemen Tugas Tim</title>
+  <link rel="modulepreload" href="/js/app.js">
+  <link rel="modulepreload" href="/js/state.js">
+  <link rel="modulepreload" href="/js/api.js">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+
+    <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Navigasi utama">
+      <button type="button" class="nav-item active" data-tab="home" aria-label="Beranda">
+        <span class="nav-icon-wrap"></span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tasks" aria-label="Tugas">
+        <span class="nav-icon-wrap"></span>
+        <span class="nav-label">Tugas</span>
+      </button>
+      <button type="button" id="nav-add-btn" class="nav-fab" aria-label="Tambah Tugas atau Tugas Rutin"></button>
+      <button type="button" class="nav-item" data-tab="calendar" aria-label="Kalender">
+        <span class="nav-icon-wrap"></span>
+        <span class="nav-label">Kalender</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="report" aria-label="Laporan">
+        <span class="nav-icon-wrap"></span>
+        <span class="nav-label">Laporan</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="app-dialog" class="app-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h2 id="dialog-title" class="dialog-title"></h2>
+        <button type="button" id="dialog-close" class="icon-btn" aria-label="Tutup dialog"></button>
+      </header>
+      <div id="dialog-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
