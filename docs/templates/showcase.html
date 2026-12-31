@@ -227,6 +227,36 @@
       display: block;
     }
 
+    .stage.in-feature-hybrid {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .phone-frame.in-feature-overlap {
+      position: absolute;
+      left: 0;
+      bottom: 32px;
+      height: 590px;
+      padding: 10px;
+      border-radius: 32px;
+      border: 2px solid var(--frame-border);
+      box-shadow: 0 28px 65px rgba(17, 24, 39, 0.28);
+      z-index: 4;
+    }
+
+    .phone-frame.in-feature-overlap .phone-screen {
+      border-radius: 24px;
+    }
+
+    .laptop-wrap.in-feature {
+      max-width: 700px;
+      margin-left: 120px;
+      margin-bottom: 24px;
+      z-index: 2;
+    }
+
     .phone-frame.in-banner-overlap {
       position: absolute;
       left: 16px;
@@ -340,8 +370,14 @@
     const canvas = document.getElementById("canvas");
     const stage = document.getElementById("stage");
     const isBanner = layout === "hero-banner";
+    const hasLaptop = screens.some((s) => s.startsWith("laptop:"));
+    const hasPhone = screens.some((s) => !s.startsWith("laptop:"));
+    const isFeatureHybrid = layout === "feature" && hasLaptop && hasPhone;
     if (layout === "feature") {
       canvas.classList.add("layout-feature");
+      if (isFeatureHybrid) {
+        stage.classList.add("in-feature-hybrid");
+      }
     } else if (isBanner) {
       canvas.classList.add("layout-hero-banner");
       stage.classList.add("in-banner");
@@ -369,11 +405,10 @@
       ctaEl.classList.add("has-cta");
     }
 
-    const hasLaptop = screens.some((s) => s.startsWith("laptop:"));
     screens.forEach((src) => {
       if (src.startsWith("laptop:")) {
         const wrap = document.createElement("div");
-        wrap.className = isBanner ? "laptop-wrap in-banner" : "laptop-wrap";
+        wrap.className = isBanner ? "laptop-wrap in-banner" : (isFeatureHybrid ? "laptop-wrap in-feature" : "laptop-wrap");
         const lid = document.createElement("div");
         lid.className = "laptop-lid";
         const screen = document.createElement("div");
@@ -391,6 +426,8 @@
         const frame = document.createElement("div");
         if (isBanner) {
           frame.className = hasLaptop ? "phone-frame in-banner-overlap" : "phone-frame in-banner-android";
+        } else if (isFeatureHybrid) {
+          frame.className = "phone-frame in-feature-overlap";
         } else {
           frame.className = "phone-frame";
         }
