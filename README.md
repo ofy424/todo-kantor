@@ -4,12 +4,13 @@ Aplikasi web *mobile-first* untuk mencatat pekerjaan tim, memantau progres haria
 
 ---
 
-## Live Demo & Screenshot
+## Live Demo & Tampilan Aplikasi
+
+[![Buka Live Demo Interaktif](docs/demo-button.png)](https://ofy424.github.io/todo-kantor/)
 
 - **Live Demo (GitHub Pages — Mode Simulasi):** https://ofy424.github.io/todo-kantor/
-- **Screenshot:**
 
-![Tampilan Aplikasi Todo Kantor](docs/screenshot.png)
+![Tampilan Aplikasi Todo Kantor versi Desktop & Mobile](docs/showcase-promo.jpg)
 
 ---
 
